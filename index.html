@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>José Ignacio de Miguel Villegas | Ingeniero Técnico Industrial &amp; CSS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuente Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#070B14',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        accent: {
+                            600: '#DC2626',
+                            700: '#B91C1C',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Animaciones suaves de aparición al hacer scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Patrón técnico sutil para el Hero */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Estilos de impresión limpios para exportar como CV en PDF */
+        @media print {
+            @page {
+                margin: 12mm;
+                size: A4;
+            }
+            body {
+                background: #ffffff !important;
+                color: #0F172A !important;
+                font-size: 10.5pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-hero {
+                background: #0F172A !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                padding: 24px !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            section {
+                padding-top: 18px !important;
+                padding-bottom: 18px !important;
+                break-inside: avoid;
+            }
+            .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+                box-shadow: none !important;
+            }
+            .border {
+                border-color: #CBD5E1 !important;
+            }
+            .tab-panel-print {
+                display: block !important;
+                margin-bottom: 16px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#334155] font-sans antialiased selection:bg-[#DC2626] selection:text-white">
+
+    <!-- Navegación fija superior -->
+    <header class="no-print fixed top-0 left-0 right-0 z-50 bg-[#0F172A]/95 backdrop-blur-md border-b border-slate-800 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Identidad / Monograma -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-[#DC2626] text-white flex items-center justify-center font-extrabold text-sm tracking-wider shadow-sm group-hover:bg-[#B91C1C] transition-colors">
+                        JM
+                    </div>
+                    <div class="hidden sm:block">
+                        <p class="text-white font-semibold text-sm leading-tight">José Ignacio de Miguel</p>
+                        <p class="text-slate-400 text-[11px] leading-tight">Ing. Técnico Industrial · CSS</p>
+                    </div>
+                </a>
+
+                <!-- Enlaces escritorio -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#sobre-mi" class="hover:text-white transition-colors">Enfoque</a>
+                    <a href="#especializacion" class="hover:text-white transition-colors">Proyectos</a>
+                    <a href="#trayectoria" class="hover:text-white transition-colors">Trayectoria</a>
+                    <a href="#formacion" class="hover:text-white transition-colors">Formación</a>
+                    <a href="#normativa" class="hover:text-white transition-colors">Normativa</a>
+                    <a href="#contacto" class="hover:text-white transition-colors">Contacto</a>
+                </nav>
+
+                <!-- Acciones -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="window.print()" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors cursor-pointer" title="Imprimir o guardar como PDF">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Imprimir / PDF</span>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition-colors" aria-label="Abrir menú">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0F172A] border-t border-slate-800 px-4 py-3 space-y-1">
+            <a href="#sobre-mi" class="mobile-link block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-sm font-medium">Enfoque</a>
+            <a href="#especializacion" class="mobile-link block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-sm font-medium">Especialización y Proyectos</a>
+            <a href="#trayectoria" class="mobile-link block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-sm font-medium">Trayectoria</a>
+            <a href="#formacion" class="mobile-link block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-sm font-medium">Titulación y Formación</a>
+            <a href="#normativa" class="mobile-link block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-sm font-medium">Normativa y Herramientas</a>
+            <a href="#contacto" class="mobile-link block px-3 py-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 text-sm font-medium">Contacto</a>
+        </div>
+    </header>
+
+    <!-- 1. CABECERA / HERO -->
+    <section id="inicio" class="print-hero relative bg-[#0F172A] text-white pt-28 pb-20 sm:pt-36 sm:pb-24 overflow-hidden">
+        <div class="absolute inset-0 bg-grid-pattern pointer-events-none"></div>
+        <!-- Acento de luz sutil -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#DC2626]/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-slate-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl">
+                <!-- Ubicación -->
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-slate-300 text-xs font-medium mb-6">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-[#DC2626]"></i>
+                    <span>Madrid, España</span>
+                </div>
+
+                <!-- Nombre y Titular -->
+                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight">
+                    José Ignacio de Miguel Villegas
+                </h1>
+                <p class="mt-4 text-lg sm:text-2xl font-semibold text-slate-200 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>Ingeniero Técnico Industrial</span>
+                    <span class="text-[#DC2626] font-light hidden sm:inline">|</span>
+                    <span>Coordinador de Seguridad y Salud (CSS)</span>
+                </p>
+
+                <!-- Subtitular -->
+                <p class="mt-5 text-base sm:text-lg text-slate-400 leading-relaxed max-w-3xl">
+                    Especialista en supervisión de seguridad en obras de infraestructuras eléctricas de Alta Tensión, líneas subterráneas y centros de datos (CPD).
+                </p>
+
+                <!-- Badges / Etiquetas destacadas -->
+                <div class="mt-8 flex flex-wrap gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200">
+                        <i data-lucide="badge-check" class="w-4 h-4 text-[#DC2626]"></i>
+                        COGITIM Nº 26093
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-[#DC2626]"></i>
+                        CSS Comunidad de Madrid Nº 3864
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200">
+                        <i data-lucide="award" class="w-4 h-4 text-[#DC2626]"></i>
+                        Sello DPC Advanced COGITI
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200">
+                        <i data-lucide="hard-hat" class="w-4 h-4 text-[#DC2626]"></i>
+                        Técnico Superior PRL
+                    </span>
+                </div>
+
+                <!-- Botones de acción -->
+                <div class="no-print mt-10 flex flex-wrap items-center gap-4">
+                    <a href="#trayectoria" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold text-sm sm:text-base shadow-lg shadow-red-900/20 transition-all">
+                        <i data-lucide="briefcase" class="w-4 h-4"></i>
+                        Ver trayectoria
+                    </a>
+                    <a href="#contacto" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-semibold text-sm sm:text-base transition-all">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                        Contactar
+                    </a>
+                    <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-transparent hover:bg-slate-800/60 text-slate-300 hover:text-white border border-slate-700/80 font-medium text-sm sm:text-base transition-all" title="Enlace editable a tu perfil de LinkedIn">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                        LinkedIn
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SOBRE MÍ / ENFOQUE PROFESIONAL -->
+    <section id="sobre-mi" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#DC2626]">Perfil Profesional</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-[#0F172A]">Enfoque riguroso, pragmático y en campo</h2>
+                    <div class="mt-4 w-12 h-1 bg-[#DC2626] rounded-full"></div>
+                </div>
+                <div class="lg:col-span-8 space-y-5">
+                    <p class="text-base sm:text-lg text-[#334155] leading-relaxed">
+                        Ingeniero Técnico Industrial y Coordinador de Seguridad y Salud con una orientación estrictamente práctica y basada en la <strong class="text-[#0F172A] font-semibold">verificación directa en campo</strong>. Mi trabajo se centra en garantizar el control físico real del riesgo en entornos de alta exigencia técnica, asegurando la plena trazabilidad documental y operativa en cada fase de obra.
+                    </p>
+                    <p class="text-base text-[#334155] leading-relaxed">
+                        Especializado en el cumplimiento estricto de la normativa española aplicable (<span class="font-medium text-[#0F172A]">RD 1627/1997, RD 614/2001 y REBT</span>), priorizo la coordinación efectiva entre promotores, contratas y subcontratas, así como la implantación y comprobación de <strong class="text-[#0F172A] font-semibold">procedimientos de rescate autosuficientes</strong> en maniobras críticas.
+                    </p>
+
+                    <!-- Pilares clave -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
+                        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                            <div class="w-9 h-9 rounded-lg bg-[#0F172A] text-white flex items-center justify-center mb-3">
+                                <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-semibold text-[#0F172A] text-sm">Verificación en campo</h3>
+                            <p class="mt-1 text-xs text-slate-600 leading-relaxed">Control presencial de protecciones, permisos de trabajo y secuencias de maniobra.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                            <div class="w-9 h-9 rounded-lg bg-[#0F172A] text-white flex items-center justify-center mb-3">
+                                <i data-lucide="scale" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-semibold text-[#0F172A] text-sm">Rigor normativo</h3>
+                            <p class="mt-1 text-xs text-slate-600 leading-relaxed">Aplicación estricta del marco legal español en prevención y riesgo eléctrico.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200">
+                            <div class="w-9 h-9 rounded-lg bg-[#0F172A] text-white flex items-center justify-center mb-3">
+                                <i data-lucide="life-buoy" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="font-semibold text-[#0F172A] text-sm">Rescate autosuficiente</h3>
+                            <p class="mt-1 text-xs text-slate-600 leading-relaxed">Revisión y validación de medios y procedimientos de evacuación ante emergencias.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ÁREAS DE ESPECIALIZACIÓN Y PROYECTOS -->
+    <section id="especializacion" class="py-16 sm:py-20 bg-[#F8FAFC]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#DC2626]">Especialización</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-[#0F172A]">Áreas de actuación y proyectos destacados</h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">
+                    Experiencia consolidada en infraestructuras energéticas críticas, obra civil asociada y entornos operacionales de alta seguridad.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Tarjeta 1: Subestaciones AT -->
+                <article class="group bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shrink-0 group-hover:bg-[#DC2626] transition-colors">
+                            <i data-lucide="zap" class="w-6 h-6"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Alta Tensión</span>
+                    </div>
+                    <h3 class="mt-5 text-lg font-bold text-[#0F172A]">Subestaciones Eléctricas de Alta Tensión</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Supervisión de seguridad y salud en trabajos de ampliación, adecuación y obra civil/electromecánica en subestaciones en servicio y de nueva ejecución.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Obras de referencia</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">ST Plaza de España</span>
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">ST Torija</span>
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">ST El Tejar</span>
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">ST Oropesa</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 2: Líneas Eléctricas Subterráneas -->
+                <article class="group bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shrink-0 group-hover:bg-[#DC2626] transition-colors">
+                            <i data-lucide="cable" class="w-6 h-6"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Obra Civil y AT</span>
+                    </div>
+                    <h3 class="mt-5 text-lg font-bold text-[#0F172A]">Líneas Eléctricas Subterráneas</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Coordinación de seguridad y salud en canalizaciones, zanjas, arquetas, tendido de cableado y empalmes en infraestructuras urbanas e interurbanas.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Proyectos y clientes</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">LE Lavanderas</span>
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">i-DE (Iberdrola Distribución)</span>
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">Elecnor</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 3: Centros de Datos (CPD) -->
+                <article class="group bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shrink-0 group-hover:bg-[#DC2626] transition-colors">
+                            <i data-lucide="server" class="w-6 h-6"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Infraestructura Crítica</span>
+                    </div>
+                    <h3 class="mt-5 text-lg font-bold text-[#0F172A]">Centros de Datos (CPD) e Infraestructuras Críticas</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Coordinación de seguridad y salud en obras de alta concurrencia de gremios, instalaciones de potencia, refrigeración industrial y energización controlada.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Proyecto destacado</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">Nabiax Data Center (Alcalá de Henares)</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Tarjeta 4: Seguridad Operacional Aeroportuaria -->
+                <article class="group bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all">
+                    <div class="flex items-start justify-between gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-[#0F172A] text-white flex items-center justify-center shrink-0 group-hover:bg-[#DC2626] transition-colors">
+                            <i data-lucide="plane" class="w-6 h-6"></i>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">AVSAF · 2026</span>
+                    </div>
+                    <h3 class="mt-5 text-lg font-bold text-[#0F172A]">Seguridad Operacional Aeroportuaria</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Capacitación y habilitación en normativa de seguridad operacional en entorno aeroportuario para la coordinación de trabajos con afección a instalaciones sensibles.
+                    </p>
+                    <div class="mt-5 pt-4 border-t border-slate-100">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Acreditación</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-slate-200 text-xs font-medium text-[#0F172A]">Certificación AVSAF · Aeropuerto Adolfo Suárez Madrid-Barajas</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. TRAYECTORIA PROFESIONAL -->
+    <section id="trayectoria" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="max-w-2xl mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-[#DC2626]">Experiencia</span>
+                <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-[#0F172A]">Trayectoria profesional</h2>
+            </div>
+
+            <!-- Línea de tiempo vertical limpia -->
+            <div class="relative border-l-2 border-slate-200 ml-3 sm:ml-4 space-y-10 pl-7 sm:pl-10">
+                <!-- Puesto Actual -->
+                <div class="relative">
+                    <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-[#DC2626] ring-4 ring-white shadow-sm"></span>
+                    <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-[#0F172A]">Coordinador de Seguridad y Salud (CSS)</h3>
+                                <p class="text-sm font-semibold text-[#DC2626]">AFJ Health and Safety</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-[#0F172A] text-white text-xs font-semibold w-fit">
+                                Actualidad
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Supervisión integral de seguridad y salud en proyectos de Alta Tensión, líneas eléctricas subterráneas y Centros de Datos (CPD). Control documental y en obra del cumplimiento del RD 1627/1997 y RD 614/2001, verificación de procedimientos de trabajo y coordinación de contratas para clientes del sector energético e infraestructuras críticas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Experiencia previa -->
+                <div class="relative">
+                    <span class="absolute -left-[37px] sm:-left-[49px] top-1.5 w-4 h-4 rounded-full bg-[#334155] ring-4 ring-white shadow-sm"></span>
+                    <div class="bg-[#F8FAFC] rounded-2xl p-6 border border-slate-200">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-[#0F172A]">Gestión de Posventa y Mantenimiento Industrial</h3>
+                                <p class="text-sm font-semibold text-slate-700">Maquinaria municipal y de limpieza industrial</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-semibold w-fit">
+                                Etapa previa
+                            </span>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Dirección técnica, planificación y gestión de posventa y mantenimiento de flotas de maquinaria municipal y de limpieza industrial: barredoras, fregadoras, hidrolimpiadoras y vehículos de recogida de residuos sólidos urbanos (RSU).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. TITULACIÓN, ACREDITACIONES Y FORMACIÓN CONTINUA -->
+    <section id="formacion" class="py-16 sm:py-20 bg-[#F8FAFC]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="max-w-2xl">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#DC2626]">Cualificación</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-[#0F172A]">Titulación, acreditaciones y formación continua</h2>
+                </div>
+
+                <!-- Pestañas de filtro -->
+                <div class="no-print inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300/60 w-fit" role="tablist">
+                    <button type="button" onclick="switchTab('titulaciones')" id="tab-btn-titulaciones" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-[#0F172A] text-white shadow-sm cursor-pointer">
+                        Titulaciones y Registros
+                    </button>
+                    <button type="button" onclick="switchTab('formacion2025')" id="tab-btn-formacion2025" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-all text-slate-700 hover:text-[#0F172A] cursor-pointer">
+                        Formación 2025–2026
+                    </button>
+                </div>
+            </div>
+
+            <!-- Panel 1: Titulaciones y Registros -->
+            <div id="panel-titulaciones" class="tab-panel-print grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 text-[#0F172A] flex items-center justify-center shrink-0">
+                        <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Ingeniero Técnico Industrial</h3>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Bachelor en Gestión y Mantenimiento de la Producción por la University of Wales / Fundación San Valero (cursado en español). Colegiado en el UK Engineering Council.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 text-[#DC2626] flex items-center justify-center shrink-0">
+                        <i data-lucide="badge-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Colegiado COGITIM Nº 26093</h3>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Colegio Oficial de Graduados e Ingenieros Técnicos Industriales de Madrid.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 text-[#DC2626] flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Coordinador de Seguridad y Salud (CSS)</h3>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Acreditado en la Comunidad de Madrid con el Nº 3864.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 text-[#0F172A] flex items-center justify-center shrink-0">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Sello Advanced en Desarrollo Profesional Continuo (DPC)</h3>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Certificación DPC Advanced otorgada por el COGITI en reconocimiento a la actualización técnica permanente.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 text-[#0F172A] flex items-center justify-center shrink-0">
+                        <i data-lucide="hard-hat" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Técnico Superior en Prevención de Riesgos Laborales</h3>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Máster PRL. Habilitación superior para funciones de prevención y coordinación en obras.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex items-start gap-4">
+                    <div class="w-10 h-10 rounded-lg bg-slate-100 text-[#0F172A] flex items-center justify-center shrink-0">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Certificado ELEM0210 &amp; FP2 en Electrónica</h3>
+                        <p class="mt-1 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            Certificado de Profesionalidad ELEM0210 (Gestión y supervisión del montaje y mantenimiento de sistemas de automatización industrial) y FP2 en Electrónica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Panel 2: Formación Técnica Reciente (2025-2026) -->
+            <div id="panel-formacion2025" class="tab-panel-print hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-50 text-[#DC2626] border border-red-100 text-xs font-bold mb-3">2026</span>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Certificación Medioambiental de Edificios</h3>
+                        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">BREEAM, HQE y cumplimiento del CTE HS3.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-50 text-[#DC2626] border border-red-100 text-xs font-bold mb-3">2026</span>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Cálculo y Diseño de Instalaciones de Baja Tensión (BT)</h3>
+                        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Incluyendo análisis y procesamiento de armónicos.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-50 text-[#DC2626] border border-red-100 text-xs font-bold mb-3">2026</span>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Seguridad Operacional Aeroportuaria AVSAF</h3>
+                        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Aeropuerto Adolfo Suárez Madrid-Barajas.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-50 text-[#DC2626] border border-red-100 text-xs font-bold mb-3">2026</span>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Diseño y Mantenimiento de Energía Solar Fotovoltaica</h3>
+                        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Dimensionado, explotación y seguridad en plantas FV.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0F172A] border border-slate-200 text-xs font-bold mb-3">2025</span>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Subestaciones Eléctricas de Alta Tensión</h3>
+                        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Diseño Avanzado de Instalaciones Eléctricas de AT.</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-5 border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-[#0F172A] border border-slate-200 text-xs font-bold mb-3">2025</span>
+                        <h3 class="font-bold text-[#0F172A] text-sm sm:text-base">Cálculo Integral y Ecuaciones Diferenciales</h3>
+                        <p class="mt-1.5 text-xs sm:text-sm text-slate-600">Fundamentos matemáticos aplicados a la ingeniería.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. NORMATIVA Y HERRAMIENTAS TÉCNICAS -->
+    <section id="normativa" class="py-16 sm:py-20 bg-white border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Normativa -->
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#DC2626]">Marco Legal</span>
+                    <h2 class="mt-2 text-2xl font-bold text-[#0F172A]">Normativa de referencia</h2>
+                    <p class="mt-2 text-sm text-slate-600 mb-5">
+                        Aplicación habitual en la coordinación de obras de energía, telecomunicaciones e infraestructuras.
+                    </p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-2 rounded-lg bg-[#0F172A] text-white text-xs sm:text-sm font-semibold">RD 1627/1997</span>
+                        <span class="px-3.5 py-2 rounded-lg bg-[#0F172A] text-white text-xs sm:text-sm font-semibold">RD 614/2001</span>
+                        <span class="px-3.5 py-2 rounded-lg bg-[#0F172A] text-white text-xs sm:text-sm font-semibold">REBT</span>
+                    </div>
+                </div>
+
+                <!-- Herramientas técnicas -->
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#DC2626]">Competencias</span>
+                    <h2 class="mt-2 text-2xl font-bold text-[#0F172A]">Herramientas técnicas</h2>
+                    <p class="mt-2 text-sm text-slate-600 mb-5">
+                        Soporte técnico para elaboración de informes, actas de coordinación y diagramas de seguridad.
+                    </p>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[#0F172A] text-xs sm:text-sm font-semibold">
+                            <i data-lucide="git-branch" class="w-4 h-4 text-[#DC2626]"></i>
+                            draw.io / Esquemas unifilares
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[#0F172A] text-xs sm:text-sm font-semibold">
+                            <i data-lucide="file-spreadsheet" class="w-4 h-4 text-[#DC2626]"></i>
+                            Excel técnico
+                        </span>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-slate-200 text-[#0F172A] text-xs sm:text-sm font-semibold">
+                            <i data-lucide="file-text" class="w-4 h-4 text-[#DC2626]"></i>
+                            Word técnico
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACTO -->
+    <section id="contacto" class="no-print py-16 sm:py-20 bg-[#0F172A] text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-[#DC2626]">Contacto profesional</span>
+                    <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">¿Hablamos de un proyecto o colaboración?</h2>
+                    <p class="mt-4 text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Disponible para consultas profesionales relacionadas con coordinación de seguridad y salud en obras de Alta Tensión, líneas subterráneas y centros de datos en la Comunidad de Madrid y ámbito nacional.
+                    </p>
+
+                    <div class="mt-8 space-y-4">
+                        <div class="flex items-center gap-3 text-slate-300 text-sm">
+                            <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-[#DC2626]"></i>
+                            </div>
+                            <span>Madrid, España</span>
+                        </div>
+                        <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-slate-300 hover:text-white text-sm transition-colors group">
+                            <div class="w-9 h-9 rounded-lg bg-slate-800 border border-slate-700 group-hover:border-[#DC2626] flex items-center justify-center shrink-0 transition-colors">
+                                <i data-lucide="linkedin" class="w-4 h-4 text-[#DC2626]"></i>
+                            </div>
+                            <span>Perfil profesional en LinkedIn <span class="text-slate-500 text-xs">(enlace editable)</span></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulario de contacto interactivo -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="bg-slate-800/60 border border-slate-700 rounded-2xl p-6 sm:p-8 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="nombre" class="block text-xs font-medium text-slate-300 mb-1.5">Nombre y apellidos</label>
+                                <input type="text" id="nombre" required placeholder="Ej. Laura García" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-600 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-colors">
+                            </div>
+                            <div>
+                                <label for="empresa" class="block text-xs font-medium text-slate-300 mb-1.5">Empresa / Organización</label>
+                                <input type="text" id="empresa" placeholder="Opcional" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-600 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="email" class="block text-xs font-medium text-slate-300 mb-1.5">Correo electrónico</label>
+                            <input type="email" id="email" required placeholder="nombre@empresa.com" class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-600 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-colors">
+                        </div>
+                        <div>
+                            <label for="mensaje" class="block text-xs font-medium text-slate-300 mb-1.5">Mensaje</label>
+                            <textarea id="mensaje" rows="4" required placeholder="Indica brevemente el proyecto, ubicación o motivo de contacto..." class="w-full px-3.5 py-2.5 rounded-lg bg-[#0F172A] border border-slate-600 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-[#DC2626] focus:ring-1 focus:ring-[#DC2626] transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#DC2626] hover:bg-[#B91C1C] text-white font-semibold text-sm transition-colors cursor-pointer">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            Enviar mensaje
+                        </button>
+
+                        <!-- Aviso de estado del formulario -->
+                        <div id="form-feedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-950/60 border border-emerald-700/60 text-emerald-200 text-sm">
+                            <p class="font-semibold flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+                                Mensaje preparado correctamente
+                            </p>
+                            <p class="mt-1 text-xs text-emerald-300/90">
+                                Gracias por contactar. Cuando publiques esta web, podrás conectar este formulario a tu correo o servicio preferido (por ejemplo, Formspree o Netlify Forms).
+                            </p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#070B14] text-slate-500 py-8 border-t border-slate-800/80 text-center text-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>© 2026 José Ignacio de Miguel Villegas · Ingeniero Técnico Industrial &amp; CSS</p>
+            <p class="no-print">Madrid, España · COGITIM Nº 26093 · CSS CM Nº 3864</p>
+        </div>
+    </footer>
+
+    <!-- Lógica interactiva -->
+    <script>
+        // Inicializar iconos Lucide
+        lucide.createIcons();
+
+        // Menú móvil
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Sistema de pestañas para Titulación y Formación
+        function switchTab(tabName) {
+            const panelTit = document.getElementById('panel-titulaciones');
+            const panelForm = document.getElementById('panel-formacion2025');
+            const btnTit = document.getElementById('tab-btn-titulaciones');
+            const btnForm = document.getElementById('tab-btn-formacion2025');
+
+            if (tabName === 'titulaciones') {
+                panelTit.classList.remove('hidden');
+                panelForm.classList.add('hidden');
+
+                btnTit.classList.add('bg-[#0F172A]', 'text-white', 'shadow-sm');
+                btnTit.classList.remove('text-slate-700');
+
+                btnForm.classList.remove('bg-[#0F172A]', 'text-white', 'shadow-sm');
+                btnForm.classList.add('text-slate-700');
+            } else {
+                panelTit.classList.add('hidden');
+                panelForm.classList.remove('hidden');
+
+                btnForm.classList.add('bg-[#0F172A]', 'text-white', 'shadow-sm');
+                btnForm.classList.remove('text-slate-700');
+
+                btnTit.classList.remove('bg-[#0F172A]', 'text-white', 'shadow-sm');
+                btnTit.classList.add('text-slate-700');
+            }
+        }
+
+        // Animación suave al hacer scroll (Intersection Observer)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Manejo del formulario de contacto (sin inventar datos privados)
+        const contactForm = document.getElementById('contact-form');
+        const formFeedback = document.getElementById('form-feedback');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formFeedback.classList.remove('hidden');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
